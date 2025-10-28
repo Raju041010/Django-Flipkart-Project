@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selling Products</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      padding: 15px 30px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 16px;
+    }
+    .navbar a:hover {
+      color: #f39c12;
+    }
+
+    /* Product Grid */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+      font-size: 20px;
+      color: #333;
+    }
+    .card p {
+      color: #555;
+      font-size: 14px;
+      margin: 5px 0 10px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #e67e22;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+    footer img {
+      width: 100px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+ 
+
+  <!-- Product Grid -->
+  <div class="container">
+    {% for product in selling_products %}
+    <div class="card">
+      <a href="{{ product.img }}" target="_blank">
+        <img src="{{ product.img }}" alt="{{ product.name }}">
+      </a>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <div class="price">₹{{ product.price }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 SellingProducts. All Rights Reserved.</p>
+    <img src="https://via.placeholder.com/100x50.png?text=Footer+Logo" alt="Footer Logo">
+  </footer>
+
+</body>
+</html>
